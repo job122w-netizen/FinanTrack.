@@ -1,0 +1,338 @@
+/* ============ FinanTrack · Estilos ============ */
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --card-2: #1c2330;
+  --borde: #2a3240;
+  --texto: #e8edf4;
+  --muted: #8b98a9;
+  --verde: #2ea86e;
+  --amarillo: #e8c547;
+  --naranja: #ef8636;
+  --rojo: #e14b4b;
+  --azul: #4f8ff7;
+  --violeta: #9b6ef3;
+  --radio: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, #1a2233 0%, var(--bg) 55%);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  text-align: center;
+  padding: 2.2rem 1rem 1rem;
+}
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--azul), var(--violeta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tagline { color: var(--muted); margin-top: .3rem; }
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.4rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  animation: aparecer .5s ease both;
+}
+.card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Semáforo ---------- */
+.semaforo-card { text-align: center; }
+.semaforo { display: flex; justify-content: center; gap: .8rem; margin: .8rem 0 1rem; }
+.luz {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #2a3240;
+  border: 2px solid var(--borde);
+  transition: all .4s;
+  opacity: .35;
+}
+.luz.activa { opacity: 1; box-shadow: 0 0 18px currentColor; }
+#luzVerde.activa   { background: var(--verde);    color: var(--verde);    border-color: var(--verde); }
+#luzAmarilla.activa{ background: var(--amarillo); color: var(--amarillo); border-color: var(--amarillo); }
+#luzNaranja.activa { background: var(--naranja);  color: var(--naranja);  border-color: var(--naranja); }
+#luzRoja.activa    { background: var(--rojo);     color: var(--rojo);     border-color: var(--rojo); }
+
+.riesgo-titulo { font-size: 1.4rem; margin-bottom: .3rem; }
+.riesgo-desc { color: var(--muted); font-size: .95rem; margin-bottom: 1rem; }
+
+.riesgo-barra {
+  height: 12px; border-radius: 999px;
+  background: var(--card-2);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+}
+.riesgo-relleno {
+  height: 100%; width: 0%;
+  border-radius: 999px;
+  background: var(--verde);
+  transition: width .6s ease, background .6s ease;
+}
+.riesgo-pct { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Formularios ---------- */
+.fila-form { margin-bottom: 1rem; }
+.fila-form label {
+  display: block;
+  font-size: .88rem;
+  color: var(--muted);
+  margin-bottom: .35rem;
+}
+input[type="text"], input[type="number"] {
+  width: 100%;
+  background: var(--card-2);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  color: var(--texto);
+  padding: .7rem .9rem;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus { border-color: var(--azul); }
+
+.input-moneda { position: relative; }
+.input-moneda span {
+  position: absolute;
+  left: .9rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.input-moneda input { padding-left: 2rem; }
+
+.btn-agregar {
+  background: linear-gradient(90deg, var(--azul), var(--violeta));
+  color: #fff; border: none; border-radius: 10px;
+  padding: .45rem .9rem; font-size: .85rem; font-weight: 600;
+  cursor: pointer; transition: transform .15s, opacity .2s;
+  white-space: nowrap;
+}
+.btn-agregar:hover { transform: translateY(-2px); opacity: .9; }
+
+/* ---------- Lista de deudas ---------- */
+.deuda-item {
+  background: var(--card-2);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: .9rem 1rem;
+  margin-bottom: .7rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.deuda-item .fila1 {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.deuda-item .nombre { font-weight: 700; }
+.deuda-item .acciones button {
+  background: none; border: none; cursor: pointer;
+  font-size: 1rem; margin-left: .4rem; opacity: .7;
+}
+.deuda-item .acciones button:hover { opacity: 1; }
+.deuda-datos { font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.progreso {
+  height: 8px; border-radius: 999px;
+  background: #0d1117; overflow: hidden;
+  border: 1px solid var(--borde);
+}
+.progreso-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--azul), var(--violeta));
+  border-radius: 999px;
+}
+.vacio { color: var(--muted); font-size: .9rem; text-align: center; padding: .5rem 0; }
+
+/* ---------- Resumen ---------- */
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .7rem;
+  margin-bottom: 1rem;
+}
+.resumen-item {
+  background: var(--card-2);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: .8rem .9rem;
+  display: flex; flex-direction: column; gap: .25rem;
+}
+.resumen-item span { font-size: .78rem; color: var(--muted); }
+.resumen-item strong { font-size: 1.15rem; }
+.resumen-item.ingreso strong      { color: var(--verde); }
+.resumen-item.gasto strong        { color: var(--amarillo); }
+.resumen-item.deuda strong        { color: var(--naranja); }
+.resumen-item.ahorro strong       { color: var(--azul); }
+.resumen-item.libre strong        { color: var(--violeta); }
+.resumen-item.deuda-total strong  { color: var(--rojo); }
+
+.grafico-wrap { overflow-x: auto; }
+#grafico { width: 100%; max-width: 100%; }
+
+/* ---------- Consejos ---------- */
+.consejos { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+.consejos li {
+  background: var(--card-2);
+  border-left: 4px solid var(--azul);
+  border-radius: 8px;
+  padding: .7rem .9rem;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+.consejos li.advertencia { border-left-color: var(--amarillo); }
+.consejos li.peligro     { border-left-color: var(--rojo); }
+.consejos li.ok          { border-left-color: var(--verde); }
+
+/* ---------- Botón reset / footer ---------- */
+.btn-reset {
+  align-self: center;
+  background: none;
+  border: 1px solid var(--rojo);
+  color: var(--rojo);
+  border-radius: 10px;
+  padding: .6rem 1.2rem;
+  cursor: pointer;
+  font-size: .9rem;
+  transition: background .2s;
+}
+.btn-reset:hover { background: rgba(225,75,75,.12); }
+.footer-note { text-align: center; color: var(--muted); font-size: .8rem; }
+
+/* ---------- Modal ---------- */
+.modal-fondo {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.65);
+  display: none;
+  justify-content: center; align-items: center;
+  padding: 1rem;
+  z-index: 50;
+}
+.modal-fondo.abierto { display: flex; }
+.modal {
+  background: var(--card);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  width: 100%; max-width: 420px;
+  max-height: 90vh; overflow-y: auto;
+  animation: aparecer .3s ease both;
+}
+.modal h3 { margin-bottom: 1rem; }
+.modal-botones { display: flex; gap: .7rem; margin-top: .4rem; }
+.btn-guardar {
+  flex: 1;
+  background: linear-gradient(90deg, var(--azul), var(--violeta));
+  color: #fff; border: none; border-radius: 10px;
+  padding: .7rem; font-weight: 600; cursor: pointer;
+}
+.btn-cancelar {
+  flex: 1;
+  background: none;
+  border: 1px solid var(--borde);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: .7rem; cursor: pointer;
+}
+
+
+/* ---------- Botón descargar app ---------- */
+.btn-descargar {
+  margin-top: .8rem;
+  background: linear-gradient(90deg, var(--verde), #27c184);
+  color: #08251a;
+  border: none;
+  border-radius: 999px;
+  padding: .7rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(46,168,110,.4);
+  transition: transform .15s, opacity .2s;
+  animation: latido 2.4s ease-in-out infinite;
+}
+.btn-descargar:hover { transform: translateY(-2px) scale(1.03); }
+.btn-descargar.instalar-ios {
+  background: linear-gradient(90deg, var(--azul), var(--violeta));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(79,143,247,.4);
+}
+@keyframes latido {
+  0%, 100% { box-shadow: 0 6px 18px rgba(46,168,110,.4); }
+  50%      { box-shadow: 0 6px 28px rgba(46,168,110,.7); }
+}
+.nota-ios { margin-top: .5rem; color: var(--muted); font-size: .8rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* ---------- Metas de ahorro ---------- */
+.meta-item {
+  background: var(--card-2);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: .9rem 1rem;
+  margin-bottom: .7rem;
+}
+.meta-item.completada { border-color: var(--verde); }
+.meta-item .fila1 {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: .35rem;
+}
+.meta-item .nombre { font-weight: 700; }
+.meta-item .acciones button {
+  background: none; border: none; cursor: pointer;
+  font-size: 1rem; margin-left: .4rem; opacity: .7;
+}
+.meta-item .acciones button:hover { opacity: 1; }
+.meta-datos { font-size: .85rem; color: var(--muted); margin-bottom: .45rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.progreso-meta { height: 10px; border-radius: 999px; background: #0d1117; overflow: hidden; border: 1px solid var(--borde); }
+.progreso-meta-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--verde), #27c184);
+  border-radius: 999px;
+  transition: width .6s ease;
+}
+.meta-item.completada .progreso-meta-relleno { background: linear-gradient(90deg, #ffd700, var(--amarillo)); }
+.badge-completada {
+  background: var(--verde); color: #08251a;
+  font-size: .7rem; font-weight: 800;
+  border-radius: 999px; padding: .15rem .6rem;
+  margin-left: .5rem;
+}
+.sumar-info { color: var(--muted); font-size: .9rem; margin-bottom: 1rem; }
+.resumen-item.meta strong { color: #27c184; }
+
+@media (max-width: 480px) {
+  .card { padding: 1rem; }
+  .logo { font-size: 1.6rem; }
+}

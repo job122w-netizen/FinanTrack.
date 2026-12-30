@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinanTrack · Estabilidad Económica</title>
+<meta name="theme-color" content="#0d1117">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FinanTrack">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="finanzas.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">💠 FinanTrack</div>
+  <p class="tagline">Tu estabilidad económica, bajo control</p>
+  <button class="btn-descargar" id="btnInstalar" style="display:none">📲 Descargar app</button>
+  <p class="nota-ios" id="notaIos" style="display:none"></p>
+</header>
+
+<main class="container">
+
+  <!-- ===== SEMÁFORO DE RIESGO ===== -->
+  <section class="card semaforo-card" id="semaforoCard">
+    <h2>🚦 Estado de salud financiera</h2>
+    <div class="semaforo">
+      <div class="luz" id="luzVerde"></div>
+      <div class="luz" id="luzAmarilla"></div>
+      <div class="luz" id="luzNaranja"></div>
+      <div class="luz" id="luzRoja"></div>
+    </div>
+    <h3 id="riesgoTitulo" class="riesgo-titulo">—</h3>
+    <p id="riesgoDesc" class="riesgo-desc">Completa tus datos para ver tu nivel de riesgo.</p>
+    <div class="riesgo-barra">
+      <div class="riesgo-relleno" id="riesgoRelleno"></div>
+    </div>
+    <p class="riesgo-pct"><span id="riesgoPct">0</span>% de tus ingresos comprometidos</p>
+  </section>
+
+  <!-- ===== INGRESOS ===== -->
+  <section class="card">
+    <h2>💵 Ingresos del mes</h2>
+    <div class="fila-form">
+      <label for="ingreso">¿Cuánto ganaste este mes?</label>
+      <div class="input-moneda">
+        <span>$</span>
+        <input type="number" id="ingreso" min="0" step="0.01" placeholder="0.00">
+      </div>
+    </div>
+    <div class="fila-form">
+      <label for="gastosFijos">Gastos fijos mensuales (luz, comida, alquiler, etc.)</label>
+      <div class="input-moneda">
+        <span>$</span>
+        <input type="number" id="gastosFijos" min="0" step="0.01" placeholder="0.00">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEUDAS ===== -->
+  <section class="card">
+    <h2>💳 Mis deudas <button class="btn-agregar" id="btnAgregarDeuda">＋ Agregar deuda</button></h2>
+    <div id="listaDeudas"></div>
+    <p class="vacio" id="sinDeudas">No tienes deudas registradas. ¡Excelente! 🎉</p>
+  </section>
+
+  <!-- ===== AHORRO GENERAL ===== -->
+  <section class="card">
+    <h2>🐷 Ahorro general</h2>
+    <div class="fila-form">
+      <label for="ahorroMeta">Ahorro planeado para este mes</label>
+      <div class="input-moneda">
+        <span>$</span>
+        <input type="number" id="ahorroMeta" min="0" step="0.01" placeholder="0.00">
+      </div>
+    </div>
+    <div class="fila-form">
+      <label for="ahorroActual">Total ahorrado hasta hoy</label>
+      <div class="input-moneda">
+        <span>$</span>
+        <input type="number" id="ahorroActual" min="0" step="0.01" placeholder="0.00">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== METAS DE AHORRO ===== -->
+  <section class="card">
+    <h2>🎯 Metas de ahorro <button class="btn-agregar" id="btnAgregarMeta">＋ Nueva meta</button></h2>
+    <div id="listaMetas"></div>
+    <p class="vacio" id="sinMetas">Aún no tienes metas. Crea una: vacaciones, auto, fondo de emergencia… 🌴</p>
+  </section>
+
+  <!-- ===== RESUMEN ===== -->
+  <section class="card">
+    <h2>📊 Resumen del mes</h2>
+    <div class="resumen-grid">
+      <div class="resumen-item ingreso"><span>Ingresos</span><strong id="rIngreso">$0</strong></div>
+      <div class="resumen-item gasto"><span>Gastos fijos</span><strong id="rGastos">$0</strong></div>
+      <div class="resumen-item deuda"><span>Cuotas de deudas</span><strong id="rCuotas">$0</strong></div>
+      <div class="resumen-item ahorro"><span>Ahorro planeado</span><strong id="rAhorro">$0</strong></div>
+      <div class="resumen-item libre"><span>Dinero libre</span><strong id="rLibre">$0</strong></div>
+      <div class="resumen-item deuda-total"><span>Deuda total pendiente</span><strong id="rDeudaTotal">$0</strong></div>
+      <div class="resumen-item meta"><span>Total en metas 💰</span><strong id="rMetasTotal">$0</strong></div>
+    </div>
+    <div class="grafico-wrap">
+      <canvas id="grafico" width="600" height="260"></canvas>
+    </div>
+  </section>
+
+  <!-- ===== INSTRUCCIONES Y ADVERTENCIAS ===== -->
+  <section class="card">
+    <h2>🧭 Instrucciones y advertencias</h2>
+    <ul class="consejos" id="listaConsejos"></ul>
+  </section>
+
+  <button class="btn-reset" id="btnReset">🗑 Reiniciar todos los datos</button>
+  <p class="footer-note">Tus datos se guardan solo en tu navegador (localStorage). Nada se envía a internet.</p>
+</main>
+
+<!-- Modal agregar/editar deuda -->
+<div class="modal-fondo" id="modalDeuda">
+  <div class="modal">
+    <h3 id="modalDeudaTitulo">Nueva deuda</h3>
+    <input type="hidden" id="dId">
+    <div class="fila-form">
+      <label>Nombre de la deuda (ej: Tarjeta de crédito)</label>
+      <input type="text" id="dNombre" placeholder="Ej: Crédito del auto">
+    </div>
+    <div class="fila-form">
+      <label>Monto total de la deuda</label>
+      <div class="input-moneda"><span>$</span><input type="number" id="dTotal" min="0" step="0.01"></div>
+    </div>
+    <div class="fila-form">
+      <label>Cuota mensual</label>
+      <div class="input-moneda"><span>$</span><input type="number" id="dCuota" min="0" step="0.01"></div>
+    </div>
+    <div class="fila-form">
+      <label>Total de cuotas</label>
+      <input type="number" id="dTotalCuotas" min="1" step="1" placeholder="Ej: 12">
+    </div>
+    <div class="fila-form">
+      <label>Cuotas ya pagadas</label>
+      <input type="number" id="dPagadas" min="0" step="1" placeholder="Ej: 3">
+    </div>
+    <div class="modal-botones">
+      <button class="btn-guardar" id="btnGuardarDeuda">💾 Guardar</button>
+      <button class="btn-cancelar" data-cerrar="modalDeuda">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal agregar/editar meta -->
+<div class="modal-fondo" id="modalMeta">
+  <div class="modal">
+    <h3 id="modalMetaTitulo">Nueva meta</h3>
+    <input type="hidden" id="mId">
+    <div class="fila-form">
+      <label>Nombre de la meta (ej: Vacaciones, Fondo de emergencia)</label>
+      <input type="text" id="mNombre" placeholder="Ej: Viaje a la playa 🏖️">
+    </div>
+    <div class="fila-form">
+      <label>¿Cuánto necesitas en total?</label>
+      <div class="input-moneda"><span>$</span><input type="number" id="mObjetivo" min="0" step="0.01"></div>
+    </div>
+    <div class="fila-form">
+      <label>¿Cuánto ya llevas ahorrado? (puedes empezar en 0)</label>
+      <div class="input-moneda"><span>$</span><input type="number" id="mAhorrado" min="0" step="0.01" placeholder="0.00"></div>
+    </div>
+    <div class="modal-botones">
+      <button class="btn-guardar" id="btnGuardarMeta">💾 Guardar</button>
+      <button class="btn-cancelar" data-cerrar="modalMeta">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal sumar dinero a meta -->
+<div class="modal-fondo" id="modalSumar">
+  <div class="modal">
+    <h3 id="sumarTitulo">Sumar dinero</h3>
+    <input type="hidden" id="sId">
+    <p class="sumar-info" id="sumarInfo"></p>
+    <div class="fila-form">
+      <label>¿Cuánto quieres sumarle este mes?</label>
+      <div class="input-moneda"><span>$</span><input type="number" id="sMonto" min="0" step="0.01" placeholder="0.00"></div>
+    </div>
+    <div class="modal-botones">
+      <button class="btn-guardar" id="btnConfirmarSumar">➕ Sumar</button>
+      <button class="btn-cancelar" data-cerrar="modalSumar">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="finanzas.js"></script>
+</body>
+</html>
